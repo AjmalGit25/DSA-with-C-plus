@@ -3,7 +3,9 @@
 #include <vector>
 using namespace std;
 
-void sortColors (vector<int>& arr) {
+
+// ---------------------- DNF: O(n) + 1 Pass -----------------------------------
+void dutchNationalFlags (vector<int>& arr) {
     int lo = 0, mid = 0, hi = arr.size() - 1;
 
     while (mid <= hi) {
@@ -17,6 +19,31 @@ void sortColors (vector<int>& arr) {
             swap (arr[mid], arr[hi--]);			// 2 goes to right
     }
 }
+
+
+// ---------------------- O(n) + 3 Pass -----------------------------------
+void dutchNationalFlags (vector<int>& arr) {
+    int zeroCount = 0;
+    int oneCount = 0;
+    
+    for (int x : arr) {
+        if (x == 0) zeroCount++;
+        else if (x == 1) oneCount++;
+    }
+    
+    cout << zeroCount << " " << oneCount << endl;
+    
+    int i = 0;
+    while(i < zeroCount)
+        arr[i++] = 0;
+        
+    while(i < zeroCount + oneCount)
+        arr[i++] = 1;
+        
+    while(i < arr.size())
+        arr[i++] = 2;
+}
+
 
 int main () {
 	vector<int> arr = {0, 1, 1, 0, 1, 2, 1, 2, 0, 0, 0, 1};

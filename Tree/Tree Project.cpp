@@ -128,6 +128,8 @@ Node* buildTree(vector<int>& tree) {
 	return root;
 }
 
+// -------------- Tree Building using Preorder Traversal -------------------------
+
 vector<int> tree = {4, 3, -1, -1, 6, 5, 2, -1, -1, 9, -1, -1, 7, -1, 8, -1, -1};
 Node* root = buildTree(tree);
 

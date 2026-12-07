@@ -15,7 +15,8 @@ bool inorder (TreeNode* root) {
 }
 
 /*
-Binary Tree:
+
+Binary Search Tree:
 
           20
          /  \
@@ -26,8 +27,15 @@ Binary Tree:
 To find out Inorder Successor and Predecessor, do first Inorder Traversal.
 Inorder Traversal: 5 10 15 20 30 40				(sorted sequence)
 
+	Inorder Successor of 20 = 30 (Smallest value in the right subtree).
+
+	Inorder Predecessor of 20 = 15 (Largest value in the left subtree).
+
+
 For any node:
 	Successor = Minimum of right subtree		(The smallest value in the node’s right subtree)
 	Predecessor = Maximum of left subtree		(The largest value in the node’s left subtree)
+
+
 
 */
