@@ -35,6 +35,7 @@ public:
 		vector<bool> vis(V, false);
 
 		q.push(0);
+		vis[0] = true;
 
 		while(!q.empty()) {
 			int srcNode = q.front();
@@ -52,6 +53,25 @@ public:
 
 		cout << endl;
 	}
+	
+	// DFS Traversal
+	void dfsHelper (int srcNode, vector<bool>& vis) {
+		cout << srcNode << " ";
+		vis[srcNode] = true;
+        
+		for (int node : l[srcNode]) {
+		    if (!vis[node]) {
+		        dfsHelper (node, vis);
+		    }
+		}
+	}
+	
+	void dfs () {
+	    int srcNode = 0;
+	    vector<bool> vis(V, false);
+	    
+	    dfsHelper(srcNode, vis);
+	}
 };
 
 int main() {
@@ -60,13 +80,16 @@ int main() {
 	g.addEdge(0, 1);
 	g.addEdge(1, 2);
 	g.addEdge(1, 3);
-	g.addEdge(2, 3);
+// 	g.addEdge(2, 3);
 	g.addEdge(2, 4);
 
 	g.printAdjList();
 
 	cout << "BFS traversal starting from node 0:\n";
 	g.bfs ();
+	
+	cout << "DFS traversal starting from node 0:\n";
+	g.dfs ();
 
 	return 0;
 }
