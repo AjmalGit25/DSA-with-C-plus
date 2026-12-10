@@ -50,8 +50,6 @@ public:
 				}
 			}
 		}
-
-		cout << endl;
 	}
 	
 	// DFS Traversal
@@ -72,24 +70,53 @@ public:
 	    
 	    dfsHelper(srcNode, vis);
 	}
+	
+	// Cycle Detection using DFS
+	bool cycleHelper (int srcNode, vector<bool>& vis, int par) {
+	    vis[srcNode] = true;
+		
+		for (int node : l[srcNode]) {
+		    if (!vis[node]) 
+		        if (cycleHelper(node, vis, par)) return true;
+		    
+		    else if (node != par)
+		        return true;
+		}
+		
+		return false;
+	}
+	
+	bool isCycle () {
+	    vector<bool> vis(V, false);
+	    
+	    for (int i = 0; i < V; i++) {
+		    if (!vis[i]) 
+		        if (cycleHelper(i, vis, -1)) return true;
+		}
+		
+		return false;
+	}
 };
 
 int main() {
 	Graph g(5);
 
 	g.addEdge(0, 1);
+	g.addEdge(0, 2);
+	g.addEdge(0, 3);
 	g.addEdge(1, 2);
-	g.addEdge(1, 3);
-// 	g.addEdge(2, 3);
-	g.addEdge(2, 4);
+	g.addEdge(2, 3);
+	g.addEdge(3, 4);
 
 	g.printAdjList();
 
-	cout << "BFS traversal starting from node 0:\n";
+	cout << "\nBFS traversal from node 0: ";
 	g.bfs ();
 	
-	cout << "DFS traversal starting from node 0:\n";
+	cout << "\nDFS traversal from node 0: ";
 	g.dfs ();
+	
+	cout << "\nIs there Cycle: " << g.isCycle ();
 
 	return 0;
 }
