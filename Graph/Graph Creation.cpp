@@ -30,42 +30,41 @@ public:
 	}
 
 	// BFS Traversal
-	void bfs () {
+	void bfs(int srcNode) {
 		queue<int> q;
 		vector<bool> vis(V, false);
 
-		q.push(0);
-		vis[0] = true;
+		q.push(srcNode);
+		vis[srcNode] = true;
 
-		while(!q.empty()) {
-			int srcNode = q.front();
+		while (!q.empty()) {
+			int curr = q.front();
 			q.pop();
 
-			cout << srcNode << " ";
+			cout << curr << " ";
 
-			for (int node : l[srcNode]) {
+			for (int node : l[curr]) {
 				if (!vis[node]) {
-					vis[node] = true;
 					q.push(node);
+					vis[node] = true;
 				}
 			}
 		}
 	}
 	
 	// DFS Traversal
-	void dfsHelper (int srcNode, vector<bool>& vis) {
-		cout << srcNode << " ";
-		vis[srcNode] = true;
-        
-		for (int node : l[srcNode]) {
-		    if (!vis[node]) {
-		        dfsHelper (node, vis);
-		    }
-		}
+	void dfsHelper(int srcNode, vector<bool>& vis) {
+	    cout << srcNode << " ";
+	    vis[srcNode] = true;
+	    
+	    for (int node : l[srcNode]) {
+	        if (!vis[node]) {
+	            dfsHelper(node, vis);
+	        }
+	    }
 	}
 	
-	void dfs () {
-	    int srcNode = 0;
+	void dfs(int srcNode) {
 	    vector<bool> vis(V, false);
 	    
 	    dfsHelper(srcNode, vis);
@@ -111,10 +110,10 @@ int main() {
 	g.printAdjList();
 
 	cout << "\nBFS traversal from node 0: ";
-	g.bfs ();
+	g.bfs (0);
 	
 	cout << "\nDFS traversal from node 0: ";
-	g.dfs ();
+	g.dfs (0);
 	
 	cout << "\nIs there Cycle: " << g.isCycle ();
 
