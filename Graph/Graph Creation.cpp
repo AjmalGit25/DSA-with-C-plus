@@ -29,7 +29,7 @@ public:
 		}
 	}
 
-	// BFS Traversal
+	// BFS Traversal ==================================
 	void bfs(int srcNode) {
 		queue<int> q;
 		vector<bool> vis(V, false);
@@ -52,7 +52,7 @@ public:
 		}
 	}
 	
-	// DFS Traversal
+	// DFS Traversal ==================================
 	void dfsHelper(int srcNode, vector<bool>& vis) {
 	    cout << srcNode << " ";
 	    vis[srcNode] = true;
@@ -70,7 +70,7 @@ public:
 	    dfsHelper(srcNode, vis);
 	}
 	
-	// Cycle Detection using DFS
+	// Cycle Detection using DFS ==================================
 	bool cycleHelper (int srcNode, vector<bool>& vis, int par) {
 	    vis[srcNode] = true;
 		
@@ -91,6 +91,43 @@ public:
 	    for (int i = 0; i < V; i++) {
 		    if (!vis[i]) 
 		        if (cycleHelper(i, vis, -1)) return true;
+		}
+		
+		return false;
+	}
+	
+	// Cycle Detection using BFS ==================================
+	bool cycleHelper(int srcNode, vector<bool>& vis) {
+	    queue<pair<int, int>> q;
+	    q.push({srcNode, -1});
+	    
+	    vis[srcNode] = true;
+	    
+	    while (!q.empty()) {
+			int curr = q.front().first;
+			int par = q.front().second;
+			q.pop();
+
+			for (int node : l[curr]) {
+				if (!vis[node]) {
+					q.push({node, curr});
+					vis[node] = true;
+				}
+				else if (node != par) {
+				    return true;
+				}
+			}
+		}
+		
+		return false;
+	}
+	
+	bool isCycle() {
+		vector<bool> vis(V, false);
+		
+		for (int i = 0; i < V; i++) {
+		    if (!vis[i]) 
+		        if (cycleHelper(i, vis)) return true;
 		}
 		
 		return false;
