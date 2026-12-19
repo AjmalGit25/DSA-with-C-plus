@@ -57,12 +57,12 @@ public:
 	// to complete)
 	
 	// Topological Sorting using DFS ==================================
-	void dfs(int srcNode, vector<bool>& vis, stack<int>& st) {
+	void topoSortDFS(int srcNode, vector<bool>& vis, stack<int>& st) {
 	    vis[srcNode] = true;
 	    
 	    for (int node : l[srcNode]) {
 	        if (!vis[srcNode]) {
-	            dfs(node, vis, st);
+	            topoSortDFS(node, vis, st);
 	        }
 	    }
 	    
@@ -75,7 +75,7 @@ public:
 	    
 	    for (int i = 0; i < V; i++) {
 	        if (!vis[i]) {
-	            dfs(i, vis, st);
+	            topoSortDFS(i, vis, st);
 	        }
 	    }
 	    
@@ -118,7 +118,7 @@ int main() {
 /*
 
 Topological Sorting is a linear ordering of vertices in a Directed Acyclic Graph (DAG) 
-such that for every directed edge u ? v, vertex u appears before vertex v.
+such that for every directed edge u -> v, vertex u appears before vertex v.
 
 A graph can have multiple valid topological orderings.
 
