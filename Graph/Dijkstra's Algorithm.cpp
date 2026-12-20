@@ -25,7 +25,7 @@ public:
 		for (int i = 0; i < V; i++) {
 			cout << i << " : ";
 			for (auto [node, wt] : l[i]) {
-				cout << "{" << node << " " << wt << "}, ";
+				cout << "{" << node << "," << wt << "} ";
 			}
 			cout << endl;
 		}
@@ -96,7 +96,6 @@ int main() {
 	g.showEdge();
 
 
-	cout << "\nPrint shortest distances: ";
 	g.dijkstra(0, 3);
 
 	return 0;
@@ -106,6 +105,8 @@ int main() {
 
 Dijkstra's Algorithm is a graph algorithm used to find the shortest path from one source node to all other nodes in a weighted graph.
 Dijkstra needs edge weights to calculate the shortest distance.
+
+Dijkstra's algorithm works on both directed and undirected weighted graphs.
 
 
 Time Complexity: O((V + E) log V)
@@ -119,3 +120,32 @@ But to find the path where it passes through still remains our next work.
 To find the path, we can use a 'parent' array.
 
 */
+
+// Pure Dijkstra =============================================================
+void dijkstra(int srcNode) {
+	vector<int> dist(V, INT_MAX);
+	dist[srcNode] = 0;
+
+	priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq; 
+
+	pq.push({0, srcNode});
+
+	while(!pq.empty()) {
+		int d = pq.top().first;
+		int curr = pq.top().second;
+		pq.pop();
+
+		if (d > dist[curr]) continue;
+
+		for (auto [v, wt] : l[curr]) {
+			if (d + wt < dist[v]) {
+				dist[v] = d + wt;
+				pq.push({dist[v], v});
+			}
+		}
+	}
+	
+	cout << "\nPrint shortest distances: ";
+	for (int i : dist) cout << i << " ";
+}
+
