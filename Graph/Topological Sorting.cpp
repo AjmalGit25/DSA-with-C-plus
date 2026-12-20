@@ -61,7 +61,7 @@ public:
 	    vis[srcNode] = true;
 	    
 	    for (int node : l[srcNode]) {
-	        if (!vis[srcNode]) {
+	        if (!vis[node]) {
 	            topoSortDFS(node, vis, st);
 	        }
 	    }
