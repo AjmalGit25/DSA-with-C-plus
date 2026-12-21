@@ -72,7 +72,9 @@ public:
 		        mstCost += wt;
 		        inMST[curr] = true;
 		        
-		        for (auto [v, wt] : l[curr]) pq.push({wt, v});
+		        for (auto [v, wt] : l[curr]) {
+		            if (!inMST[v]) pq.push({wt, v});
+		        }
 		    }
 		}
 		
@@ -96,7 +98,7 @@ int main() {
 	cout << "\nBFS traversal from node 0: ";
 	g.bfs (0);
 	
-	cout << "\nSpanning tree minimum cost: " << g.primMST (0);
+	cout << "\nCost of Minimum Spanning tree: " << g.primMST (0);
 
 
 	return 0;
