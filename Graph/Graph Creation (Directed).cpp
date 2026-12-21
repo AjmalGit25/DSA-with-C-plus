@@ -67,7 +67,8 @@ int main() {
 	g.addEdge(0, 2);
 	g.addEdge(2, 3);
 	g.addEdge(3, 0);
-
+	
+	cout << "\nDisplay Graph edges:\n";
 	g.displayEdge();
 	
 	cout << "Is there Cycle: " << g.isCycle();
