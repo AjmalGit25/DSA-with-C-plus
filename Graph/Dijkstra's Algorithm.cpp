@@ -51,7 +51,7 @@ public:
 
 			// Edge relaxation step
 			for (auto [v, wt] : l[curr]) {
-				if (d + wt < dist[v]) {
+				if (dist[v] > d + wt) {
 					dist[v] = d + wt;
 					parent[v] = curr;   // Store previous vertex
 					pq.push({dist[v], v});
@@ -138,7 +138,7 @@ void dijkstra(int srcNode) {
 		if (d > dist[curr]) continue;
 
 		for (auto [v, wt] : l[curr]) {
-			if (d + wt < dist[v]) {
+			if (dist[v] > d + wt) {
 				dist[v] = d + wt;
 				pq.push({dist[v], v});
 			}
@@ -149,3 +149,12 @@ void dijkstra(int srcNode) {
 	for (int i : dist) cout << i << " ";
 }
 
+
+/*
+
+Note:
+
+vector -> supports indexing (arr[i]).
+list -> use iterators or range-based loops (for (auto x : l[curr])).
+
+*/
