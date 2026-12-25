@@ -114,9 +114,7 @@ public:
 					q.push({node, curr});
 					vis[node] = true;
 				}
-				else if (node != par) {
-				    return true;
-				}
+				else if (node != par) return true;
 			}
 		}
 		
