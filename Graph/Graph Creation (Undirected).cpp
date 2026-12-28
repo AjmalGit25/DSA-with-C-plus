@@ -72,12 +72,12 @@ public:
 	}
 	
 	// Cycle Detection using DFS ==================================
-	bool cycleHelper (int srcNode, vector<bool>& vis, int par) {
+	bool isCycleDFS (int srcNode, vector<bool>& vis, int par) {
 	    vis[srcNode] = true;
 		
 		for (int node : l[srcNode]) {
 		    if (!vis[node]) 
-		        if (cycleHelper(node, vis, par)) return true;
+		        if (isCycleDFS(node, vis, srcNode)) return true;
 		    
 		    else if (node != par)
 		        return true;
@@ -91,14 +91,14 @@ public:
 	    
 	    for (int i = 0; i < V; i++) {
 		    if (!vis[i]) 
-		        if (cycleHelper(i, vis, -1)) return true;
+		        if (isCycleDFS(i, vis, -1)) return true;
 		}
 		
 		return false;
 	}
 	
 	// Cycle Detection using BFS ==================================
-	bool cycleHelper(int srcNode, vector<bool>& vis) {
+	bool isCycleBFS(int srcNode, vector<bool>& vis) {
 	    queue<pair<int, int>> q;
 	    q.push({srcNode, -1});
 	    
@@ -126,7 +126,7 @@ public:
 		
 		for (int i = 0; i < V; i++) {
 		    if (!vis[i]) 
-		        if (cycleHelper(i, vis)) return true;
+		        if (isCycleBFS(i, vis)) return true;
 		}
 		
 		return false;

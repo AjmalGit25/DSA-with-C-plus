@@ -37,7 +37,7 @@ public:
 
 		vector<int> parent(V, -1);          // Store Path
 
-		priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;                  // min-heap
+		priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;		// min-heap
 		pq.push({0, srcNode});
 
 

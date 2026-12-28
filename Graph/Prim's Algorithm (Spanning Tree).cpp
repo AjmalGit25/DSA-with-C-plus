@@ -57,8 +57,8 @@ public:
     
     // Prim's Algorithm to find Spanning Tree ====================================
     int primMST (int srcNode) {
-        vector<bool> inMST(V, false);
-        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;                  // min-heap
+        vector<bool> inMST(V, false);															// MST Set
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;		// min-heap
 		pq.push({0, srcNode});
 		
 		int mstCost = 0;
