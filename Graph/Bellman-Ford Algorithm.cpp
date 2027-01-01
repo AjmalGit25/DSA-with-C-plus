@@ -85,7 +85,7 @@ int main() {
 
 /*
 
-Bellman-Ford finds the shortest distances from a single source vertex to all other reachable vertices, even when the graph contains negative edge weights.
+Bellman-Ford is used to find the shortest path from one source node to all other nodes in a weighted graph, even when the graph contains negative edge weights.
 
 It also detects negative-weight cycles.
 
